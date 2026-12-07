@@ -2,14 +2,14 @@
 pub(all) suberror EdfError {
   Invalid(String)
   Limit(String)
-} derive(Debug)
+}
 
 ///|
 pub(all) enum Format {
   Edf
   Continuous
   Discontinuous
-} derive(Eq, Debug)
+}
 
 ///|
 pub(all) struct Header {
@@ -20,7 +20,7 @@ pub(all) struct Header {
   reserved : String
   duration : String
   format : Format
-} derive(Eq, Debug)
+}
 
 ///|
 pub(all) struct Signal {
@@ -34,21 +34,21 @@ pub(all) struct Signal {
   prefilter : String
   samples_per_record : Int
   reserved : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub(all) struct Annotation {
   onset_ns : Int64
   duration_ns : Int64?
   texts : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 pub struct Recording {
   priv header_value : Header
   priv signal_values : Array[Signal]
   priv data : Array[Array[Array[Int]]]
-  priv events : Array[Array[Annotation]]
+  priv events : Array[Array[Array[Annotation]]]
   priv onsets : Array[Int64]
 }
 
