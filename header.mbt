@@ -20,6 +20,7 @@ fn read_header(data : Bytes) -> (Header, Array[Signal], Int) raise EdfError {
   if header.start_date.length() != 8 || header.start_time.length() != 8 {
     raise Invalid("EDF date and time require eight characters")
   }
+  ignore(shifted_header(header, 0L))
   let duration = duration_ns(header)
   let signals : Array[Signal] = []
   let mut bytes_per_record = 0

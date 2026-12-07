@@ -41,6 +41,12 @@ fn read_tals(bytes : Bytes) -> Array[Annotation] raise EdfError {
 fn write_tals(events : Array[Annotation], capacity : Int) -> Bytes raise EdfError {
   let output : Array[Byte] = []
   for event in events {
+    if event.onset_ns < -1000000000000000000L || event.onset_ns > 1000000000000000000L {
+      raise Limit("TAL onset exceeds 1e9 seconds")
+    }
+    if event.duration_ns is Some(value) && (value < 0L || value > 1000000000000000000L) {
+      raise Invalid("TAL duration must be nonnegative and bounded")
+    }
     let time = format_seconds(event.onset_ns, signed=true) + (match event.duration_ns {
       Some(value) => "\u0015" + format_seconds(value)
       None => ""

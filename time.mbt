@@ -40,14 +40,20 @@ pub fn parse_seconds(text : String) -> Int64 raise EdfError {
 ///|
 pub fn format_seconds(value : Int64, signed? : Bool = false) -> String {
   let negative = value < 0L
-  let absolute = if negative { -value } else { value }
+  let raw = value.to_string()
+  let absolute = if negative { raw[1:].to_owned() } else { raw }
   let prefix = if negative { "-" } else if signed { "+" } else { "" }
-  let whole = (absolute / second).to_string()
-  let rem = absolute % second
-  if rem == 0L { return prefix + whole }
-  let fraction = (second + rem).to_string()[1:].to_owned()
+  let split = absolute.length() - 9
+  let whole = if split > 0 { absolute[:split].to_owned() } else { "0" }
+  let fraction = if split > 0 { absolute[split:].to_owned() } else {
+    let builder = StringBuilder()
+    for _ in 0..<(-split) { builder.write_char('0') }
+    builder.write_string(absolute)
+    builder.to_string()
+  }
   let mut stop = fraction.length()
-  while fraction[stop - 1] == '0' { stop -= 1 }
+  while stop > 0 && fraction[stop - 1] == '0' { stop -= 1 }
+  if stop == 0 { return prefix + whole }
   prefix + whole + "." + fraction[:stop].to_owned()
 }
 

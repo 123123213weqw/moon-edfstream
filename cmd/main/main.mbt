@@ -55,7 +55,7 @@ fn main {
       return
     }
     let output = if operation == "clip" && args.length() == 8 {
-      let indices = if args[7] == "none" { [] } else { args[7].split(",").map(fn(value) raise { @string.parse_int(value) }).to_array() }
+      let indices = if args[7] == "none" { [] } else { args[7].split(",").to_array().map(fn(value) raise { @string.parse_int(value) }) }
       recording.clip(@string.parse_int(args[5]), @string.parse_int(args[6]), indices)
     } else if (operation == "write" || operation == "roundtrip") && args.length() == 5 { recording }
     else { fail("invalid command or argument count") }
