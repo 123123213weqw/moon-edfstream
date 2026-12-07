@@ -1,0 +1,7 @@
+{
+  "source": "https://raw.githubusercontent.com/holgern/pyedflib/870e42b20a3fd1cc4fa1bbbf60f8f934ee36e71d/pyedflib/data/test_generator.edf",
+  "upstream_commit": "870e42b20a3fd1cc4fa1bbbf60f8f934ee36e71d",
+  "sha256": "1793736eeff0692fc53a48ed9aa4a370b397fc22380b44fb92a5a2ca8ae6973b",
+  "bytes": 2711728,
+  "description": "Public synthetic signal generator EDF fixture from PyEDFlib; no clinical subject recording."
+}
