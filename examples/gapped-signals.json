@@ -1,0 +1,122 @@
+{
+  "header": {
+    "patient": "X X X X",
+    "recording": "Startdate 31-DEC-2024 X X demo",
+    "start_date": "31.12.24",
+    "start_time": "23.59.59",
+    "reserved": "EDF+D",
+    "duration": "0.5"
+  },
+  "signals": [
+    {
+      "label": "simulated ECG",
+      "transducer": "synthetic",
+      "dimension": "mV",
+      "physical_min": "-2",
+      "physical_max": "2",
+      "digital_min": -1000,
+      "digital_max": 1000,
+      "prefilter": "none",
+      "samples_per_record": 4,
+      "reserved": "instrument metadata"
+    },
+    {
+      "label": "EDF Annotations",
+      "transducer": "synthetic",
+      "dimension": "mV",
+      "physical_min": "-2",
+      "physical_max": "2",
+      "digital_min": -1000,
+      "digital_max": 1000,
+      "prefilter": "none",
+      "samples_per_record": 64,
+      "reserved": "instrument metadata"
+    }
+  ],
+  "records": [
+    {
+      "digital": [
+        [
+          -1000,
+          -250,
+          250,
+          1000
+        ],
+        []
+      ],
+      "annotations": [
+        [],
+        [
+          {
+            "onset": "+0",
+            "duration": null,
+            "texts": []
+          },
+          {
+            "onset": "+0.000000001",
+            "duration": "0.25",
+            "texts": [
+              "校准事件"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "digital": [
+        [
+          -1000,
+          -250,
+          250,
+          1000
+        ],
+        []
+      ],
+      "annotations": [
+        [],
+        [
+          {
+            "onset": "+2",
+            "duration": null,
+            "texts": []
+          },
+          {
+            "onset": "+2.000000001",
+            "duration": "0.25",
+            "texts": [
+              "校准事件"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "digital": [
+        [
+          -1000,
+          -250,
+          250,
+          1000
+        ],
+        []
+      ],
+      "annotations": [
+        [],
+        [
+          {
+            "onset": "+4",
+            "duration": null,
+            "texts": []
+          },
+          {
+            "onset": "+4.000000001",
+            "duration": "0.25",
+            "texts": [
+              "校准事件"
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
