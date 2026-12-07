@@ -41,10 +41,10 @@ fn read_tals(bytes : Bytes) -> Array[Annotation] raise EdfError {
 fn write_tals(events : Array[Annotation], capacity : Int) -> Bytes raise EdfError {
   let output : Array[Byte] = []
   for event in events {
-    let time = format_seconds(event.onset_ns, signed=true) + match event.duration_ns {
+    let time = format_seconds(event.onset_ns, signed=true) + (match event.duration_ns {
       Some(value) => "\u0015" + format_seconds(value)
       None => ""
-    }
+    })
     for byte in @utf8.encode(time) { output.push(byte) }
     output.push(b'\x14')
     if event.texts.is_empty() { output.push(b'\x14') }
