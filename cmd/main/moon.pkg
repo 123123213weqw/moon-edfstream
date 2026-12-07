@@ -1,0 +1,9 @@
+supported_targets = "js"
+import {
+  "123123213weqw/moon_edfstream" @edf,
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/core/encoding/utf8",
+}
+pkgtype(kind: "executable")
