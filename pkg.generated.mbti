@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "123123213weqw/moon_edfstream"
+
+// Values
+pub fn create(Header, Array[Signal], Array[Array[Array[Int]]], Array[Array[Array[Annotation]]]) -> Recording raise EdfError
+
+pub fn format_seconds(Int64, signed? : Bool) -> String
+
+pub fn from_json(Json) -> Recording raise EdfError
+
+pub fn parse_seconds(String) -> Int64 raise EdfError
+
+pub fn read(Bytes) -> Recording raise EdfError
+
+// Errors
+pub(all) suberror EdfError {
+  Invalid(String)
+  Limit(String)
+}
+
+// Types and methods
+pub(all) struct Annotation {
+  onset_ns : Int64
+  duration_ns : Int64?
+  texts : Array[String]
+}
+
+pub(all) enum Format {
+  Edf
+  Continuous
+  Discontinuous
+}
+
+pub(all) struct Header {
+  patient : String
+  recording : String
+  start_date : String
+  start_time : String
+  reserved : String
+  duration : String
+  format : Format
+}
+
+pub struct Recording {
+  // private fields
+}
+pub fn Recording::annotations(Self, Int) -> Array[Annotation] raise EdfError
+pub fn Recording::clip(Self, Int, Int, Array[Int]) -> Self raise EdfError
+pub fn Recording::digital(Self, Int, Int) -> Array[Int] raise EdfError
+pub fn Recording::encode(Self) -> Bytes raise EdfError
+pub fn Recording::header(Self) -> Header
+pub fn Recording::physical(Self, Int, Int) -> Array[Double] raise EdfError
+pub fn Recording::record_count(Self) -> Int
+pub fn Recording::record_onsets_ns(Self) -> Array[Int64]
+pub fn Recording::signals(Self) -> Array[Signal]
+pub fn Recording::to_json(Self, samples? : Bool) -> Json raise EdfError
+
+pub(all) struct Signal {
+  label : String
+  transducer : String
+  dimension : String
+  physical_min : String
+  physical_max : String
+  digital_min : Int
+  digital_max : Int
+  prefilter : String
+  samples_per_record : Int
+  reserved : String
+}
+
+// Type aliases
+
+// Traits

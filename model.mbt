@@ -29,10 +29,10 @@ pub(all) struct Signal {
   dimension : String
   physical_min : String
   physical_max : String
-  digital_min : Int
-  digital_max : Int
+  digital_min : Int32
+  digital_max : Int32
   prefilter : String
-  samples_per_record : Int
+  samples_per_record : Int32
   reserved : String
 }
 
@@ -47,19 +47,27 @@ pub(all) struct Annotation {
 pub struct Recording {
   priv header_value : Header
   priv signal_values : Array[Signal]
-  priv data : Array[Array[Array[Int]]]
+  priv data : Array[Array[Array[Int32]]]
   priv events : Array[Array[Array[Annotation]]]
   priv onsets : Array[Int64]
 }
 
 ///|
-pub fn Recording::header(self : Recording) -> Header { self.header_value }
+pub fn Recording::header(self : Recording) -> Header {
+  self.header_value
+}
 
 ///|
-pub fn Recording::signals(self : Recording) -> Array[Signal] { self.signal_values.copy() }
+pub fn Recording::signals(self : Recording) -> Array[Signal] {
+  self.signal_values.copy()
+}
 
 ///|
-pub fn Recording::record_count(self : Recording) -> Int { self.data.length() }
+pub fn Recording::record_count(self : Recording) -> Int32 {
+  self.data.length()
+}
 
 ///|
-pub fn Recording::record_onsets_ns(self : Recording) -> Array[Int64] { self.onsets.copy() }
+pub fn Recording::record_onsets_ns(self : Recording) -> Array[Int64] {
+  self.onsets.copy()
+}
