@@ -158,11 +158,11 @@ pub fn Recording::clip(
   for record in first..<(first + count) {
     records.push(indices.map(fn(i) { self.data[record][i].copy() }))
     events.push(
-      indices.map(fn(i) {
-        self.events[record][i].map(fn(event) {
+      indices.map(fn(i) raise EdfError {
+        self.events[record][i].map(fn(event) raise EdfError {
           {
             ..event,
-            onset_ns: event.onset_ns - shift,
+            onset_ns: shifted_onset(event.onset_ns, shift),
             texts: event.texts.copy(),
           }
         })

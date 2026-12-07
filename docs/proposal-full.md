@@ -51,7 +51,7 @@ moon run cmd/main --target js -- read _build/selected.edf
 | 验证对象 | 实际结果 |
 | --- | --- |
 | 上游公开 EDF | 600 条记录、11 个 200 Hz 数字信号，1,320,000 个样本与 edfio 逐值一致 |
-| 校准物理量 | 与 edfio 最大绝对误差约 1.42 × 10⁻¹³ |
+| 校准物理量 | 与 edfio 最大绝对误差约 1.57 × 10⁻¹³ |
 | 重新编码 | MoonBit 写出的文件由 edfio 读取，样本、校准值与注释继续一致 |
 | 记录和信号选择 | 选择 3 条记录与 2 个信号，1,200 个样本由 edfio 核验，文件起始时间正确平移 |
 | 反向互操作 | 12 份 edfio 生成的多速率 EDF+ 经 MoonBit 导入、JSON 交换、重编码后由 edfio 再次读取，共 558 个数字样本 |
@@ -65,7 +65,7 @@ python -m pip install -r scripts/requirements.txt
 python scripts/verify.py
 ```
 
-脚本输出 `_build/verification/verification.json`。本地 JavaScript、Wasm 和 Wasm GC 各通过 8 组 MoonBit 测试，Native 的运行由 Linux CI 执行，状态以目标提交的检查记录为准。
+脚本输出 `_build/verification/verification.json`。本地 JavaScript、Wasm 和 Wasm GC 各通过 12 组 MoonBit 测试，Native 的运行由 Linux CI 执行，状态以目标提交的检查记录为准。
 
 ## 六、使用方式和工程交付
 

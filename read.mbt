@@ -10,6 +10,9 @@ pub fn read(bytes : Bytes) -> Recording raise EdfError {
   let events : Array[Array[Array[Annotation]]] = []
   let onsets : Array[Int64] = []
   let duration = duration_ns(header)
+  if header.format is Edf {
+    check_record_span(count, duration)
+  }
   let mut position = 256 + signals.length() * 256
   for record in 0..<count {
     let channels : Array[Array[Int32]] = []
@@ -41,22 +44,18 @@ pub fn read(bytes : Bytes) -> Recording raise EdfError {
     }
     let time = match onset {
       Some(value) => value
-      None => {
-        if count.to_int64() * duration > 1000000000L * second {
-          raise Limit("record timeline exceeds 1e9 seconds")
-        }
-        record.to_int64() * duration
-      }
+      None => record.to_int64() * duration
     }
     if record == 0 && (time < 0L || time >= second) {
       raise Invalid("first record onset must be within first second")
     }
     if record > 0 {
-      let expected = onsets[record - 1] + duration
+      let expected = record_end(onsets[record - 1], duration)
       if time < expected || (header.format is Continuous && time != expected) {
         raise Invalid("records overlap or EDF+C has a gap")
       }
     }
+    ignore(record_end(time, duration))
     onsets.push(time)
     data.push(channels)
     events.push(annotations)
@@ -100,10 +99,15 @@ pub fn Recording::physical(
   self.check_record(signal, record)
   let definition = self.signal_values[signal]
   let minimum = number(definition.physical_min)
-  let slope = (number(definition.physical_max) - minimum) /
-    (definition.digital_max - definition.digital_min).to_double()
-  self.data[record][signal].map(fn(value) {
-    minimum + (value - definition.digital_min).to_double() * slope
+  let maximum = number(definition.physical_max)
+  self.data[record][signal].map(fn(value) raise EdfError {
+    let fraction = (value - definition.digital_min).to_double() /
+      (definition.digital_max - definition.digital_min).to_double()
+    let calibrated = minimum * (1.0 - fraction) + maximum * fraction
+    if calibrated != calibrated || calibrated - calibrated != 0.0 {
+      raise Invalid("calibrated sample exceeds finite floating-point range")
+    }
+    calibrated
   })
 }
 

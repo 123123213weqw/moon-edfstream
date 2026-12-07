@@ -10,6 +10,9 @@ fn encode_fields(
     data.length() != events.length() {
     raise Invalid("invalid recording shape")
   }
+  if header.format is Edf {
+    check_record_span(data.length(), duration_ns(header))
+  }
   let output : Array[Byte] = []
   write_ascii(output, "0", 8)
   write_ascii(output, header.patient, 80)

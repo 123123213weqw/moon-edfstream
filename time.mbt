@@ -2,6 +2,36 @@
 let second : Int64 = 1000000000L
 
 ///|
+let timeline_limit : Int64 = 1000000000000000000L
+
+///|
+fn check_record_span(count : Int32, duration : Int64) -> Unit raise EdfError {
+  // Check the division bound before multiplying a caller's record count.
+  if duration > 0L && count.to_int64() > timeline_limit / duration {
+    raise Limit("record timeline exceeds 1e9 seconds")
+  }
+}
+
+///|
+fn record_end(onset : Int64, duration : Int64) -> Int64 raise EdfError {
+  if onset < 0L || duration < 0L || onset > timeline_limit - duration {
+    raise Limit("record timeline exceeds 1e9 seconds")
+  }
+  onset + duration
+}
+
+///|
+fn shifted_onset(onset : Int64, shift : Int64) -> Int64 raise EdfError {
+  // Validated TAL onsets and nonnegative shifts are each bounded by 1e18 ns,
+  // so this subtraction cannot overflow Int64. Check the format bound as well.
+  let value = onset - shift
+  if value < -timeline_limit || value > timeline_limit {
+    raise Limit("rebased TAL onset exceeds 1e9 seconds")
+  }
+  value
+}
+
+///|
 /// Parse fixed-point seconds exactly within +/- 1,000,000,000 seconds.
 pub fn parse_seconds(text : String) -> Int64 raise EdfError {
   let chars = text.to_array()
