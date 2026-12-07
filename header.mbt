@@ -75,6 +75,12 @@ fn read_header(data : Bytes) -> (Header, Array[Signal], Int32) raise EdfError {
       raise Invalid("equal physical calibration endpoints")
     }
     if signal.label == "EDF Annotations" {
+      if !(format is Edf) &&
+        (signal.digital_min != -32768 || signal.digital_max != 32767) {
+        raise Invalid(
+          "EDF+ annotation digital endpoints must be -32768 and 32767",
+        )
+      }
       annotations = true
     } else {
       ordinary = true

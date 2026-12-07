@@ -35,6 +35,8 @@ fn example(format : Format) -> Recording raise EdfError {
   let annotation : Signal = {
     ..first,
     label: "EDF Annotations",
+    digital_min: -32768,
+    digital_max: 32767,
     samples_per_record: 64,
   }
   let signals = if format is Edf {
@@ -215,4 +217,14 @@ test "caller mutation of accessors cannot alter stored samples or TALs" {
   assert_eq(file.annotations(0)[0].texts[0], "校准✓")
   let copy = from_json(file.to_json())
   assert_eq(copy.encode(), file.encode())
+}
+
+///|
+test "a shared timekeeping and stimulus TAL retains exact capacity" {
+  let bytes = b"+0\x14\x14stimulus\x14\x00"
+  let decoded = read_tals(bytes)
+  assert_eq(decoded.length(), 2)
+  assert_true(decoded[0].texts.is_empty())
+  assert_eq(decoded[1].texts, ["stimulus"])
+  assert_eq(write_tals(decoded, bytes.length()), bytes)
 }

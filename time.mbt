@@ -46,6 +46,9 @@ pub fn parse_seconds(text : String) -> Int64 raise EdfError {
     fraction *= 10L
   }
   let result = whole * second + fraction
+  if result > 1000000000000000000L {
+    raise Limit("time exceeds 1e9 seconds")
+  }
   if negative {
     -result
   } else {

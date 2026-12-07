@@ -21,7 +21,7 @@
       "reserved": "instrument metadata"
     },
     {
-      "label": "EDF Annotations",
+      "label": "slow sensor",
       "transducer": "synthetic",
       "dimension": "mV",
       "physical_min": "-2",
@@ -29,8 +29,20 @@
       "digital_min": -1000,
       "digital_max": 1000,
       "prefilter": "none",
-      "samples_per_record": 64,
+      "samples_per_record": 1,
       "reserved": "instrument metadata"
+    },
+    {
+      "label": "EDF Annotations",
+      "transducer": "",
+      "dimension": "",
+      "physical_min": "-1",
+      "physical_max": "1",
+      "digital_min": -32768,
+      "digital_max": 32767,
+      "prefilter": "",
+      "samples_per_record": 64,
+      "reserved": ""
     }
   ],
   "records": [
@@ -42,9 +54,13 @@
           250,
           1000
         ],
+        [
+          42
+        ],
         []
       ],
       "annotations": [
+        [],
         [],
         [
           {
@@ -70,9 +86,13 @@
           250,
           1000
         ],
+        [
+          42
+        ],
         []
       ],
       "annotations": [
+        [],
         [],
         [
           {
@@ -98,9 +118,13 @@
           250,
           1000
         ],
+        [
+          42
+        ],
         []
       ],
       "annotations": [
+        [],
         [],
         [
           {

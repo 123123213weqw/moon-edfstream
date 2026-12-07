@@ -65,7 +65,7 @@ python -m pip install -r scripts/requirements.txt
 python scripts/verify.py
 ```
 
-脚本输出 `_build/verification/verification.json`。本地 JavaScript、Wasm 和 Wasm GC 各通过 7 组 MoonBit 测试，Native 的运行由 Linux CI 执行，状态以目标提交的检查记录为准。
+脚本输出 `_build/verification/verification.json`。本地 JavaScript、Wasm 和 Wasm GC 各通过 8 组 MoonBit 测试，Native 的运行由 Linux CI 执行，状态以目标提交的检查记录为准。
 
 ## 六、使用方式和工程交付
 

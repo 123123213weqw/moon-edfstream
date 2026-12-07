@@ -22,6 +22,12 @@ fn read_tals(bytes : Bytes) -> Array[Annotation] raise EdfError {
       _ => raise Invalid("invalid UTF-8 TAL")
     }
     let fields = text.split("\u0014").to_array()
+    for i in begin..<end {
+      let c = bytes[i].to_int()
+      if c < 32 && c != 9 && c != 10 && c != 13 && c != 20 && c != 21 {
+        raise Invalid("invalid control character in annotation TAL")
+      }
+    }
     if fields.length() < 2 || fields[fields.length() - 1] != "" {
       raise Invalid("TAL lacks trailing annotation separator")
     }
@@ -50,6 +56,9 @@ fn read_tals(bytes : Bytes) -> Array[Annotation] raise EdfError {
         texts.push(fields[i].to_owned())
       }
     }
+    if fields.length() > 3 && fields[1].is_empty() && !texts.is_empty() {
+      result.push({ onset_ns, duration_ns: None, texts: [], })
+    }
     result.push({ onset_ns, duration_ns, texts, })
     if result.length() > 10000 {
       raise Limit("more than 10000 TALs in one signal record")
@@ -65,7 +74,23 @@ fn write_tals(
   capacity : Int32,
 ) -> Bytes raise EdfError {
   let output : Array[Byte] = []
-  for event in events {
+  let mut index = 0
+  while index < events.length() {
+    let event = events[index]
+    index += 1
+    let timekeeping = event.texts.is_empty()
+    let texts = if timekeeping &&
+      event.duration_ns is None &&
+      index < events.length() &&
+      events[index].onset_ns == event.onset_ns &&
+      events[index].duration_ns is None &&
+      !events[index].texts.is_empty() {
+      let values = events[index].texts
+      index += 1
+      values
+    } else {
+      event.texts
+    }
     if event.onset_ns < -1000000000000000000L ||
       event.onset_ns > 1000000000000000000L {
       raise Limit("TAL onset exceeds 1e9 seconds")
@@ -83,15 +108,20 @@ fn write_tals(
       output.push(byte)
     }
     output.push(b'\x14')
-    if event.texts.is_empty() {
+    if timekeeping {
       output.push(b'\x14')
     }
-    for text in event.texts {
+    for text in texts {
       if text.is_empty() ||
         text.contains("\u0000") ||
         text.contains("\u0014") ||
         text.contains("\u0015") {
         raise Invalid("invalid annotation text separator")
+      }
+      for c in text {
+        if c.to_int() < 32 && c != '\t' && c != '\n' && c != '\r' {
+          raise Invalid("invalid control character in annotation text")
+        }
       }
       for byte in @utf8.encode(text) {
         output.push(byte)

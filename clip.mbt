@@ -81,7 +81,11 @@ fn shifted_header(header : Header, seconds : Int64) -> Header raise EdfError {
     "DEC",
   ]
   let recording = if header.recording.has_prefix("Startdate ") &&
-    header.recording.length() >= 21 {
+    header.recording.length() >= 21 &&
+    header.recording[10] >= '0' &&
+    header.recording[10] <= '9' &&
+    header.recording[12] == '-' &&
+    header.recording[16] == '-' {
     "Startdate " +
     padded(day, 2) +
     "-" +
